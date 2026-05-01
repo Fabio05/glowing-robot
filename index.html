@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meditação Presença Divina PRO</title>
+    <style>
+        :root { --p: #a78bfa; --bg: #030712; --card: #111827; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background: var(--bg); color: white; font-family: 'Segoe UI', system-ui, sans-serif; display: flex; align-items: center; justify-content: center; min-height: 100vh; padding: 15px; }
+        .app { width: 100%; max-width: 480px; background: var(--card); padding: 25px; border-radius: 30px; border: 1px solid #1f2937; text-align: center; box-shadow: 0 25px 50px rgba(0,0,0,0.5); }
+        h1 { color: var(--p); font-size: 22px; margin-bottom: 5px; }
+        .sub { color: #94a3b8; font-size: 11px; margin-bottom: 20px; text-transform: uppercase; }
+        .text-area { width: 100%; height: 180px; background: #000; color: #e2e8f0; border: 1px solid var(--p); border-radius: 15px; padding: 15px; font-size: 15px; resize: none; margin-bottom: 15px; outline: none; line-height: 1.6; overflow-y: auto; text-align: left; }
+        .control-group { margin-bottom: 12px; text-align: left; background: rgba(255,255,255,0.03); padding: 12px 15px; border-radius: 15px; border: 1px solid rgba(255,255,255,0.05); }
+        label { font-size: 10px; color: var(--p); font-weight: bold; text-transform: uppercase; display: flex; justify-content: space-between; }
+        .val-display { color: #facc15; font-family: monospace; font-size: 13px; }
+        select { width: 100%; background: #1f2937; color: white; border: 1px solid #374151; padding: 12px; border-radius: 12px; margin-top: 5px; outline: none; }
+        input[type="range"] { width: 100%; margin-top: 8px; accent-color: var(--p); cursor: pointer; }
+        .btns { display: flex; flex-direction: column; gap: 10px; margin-top: 15px; }
+        button { padding: 18px; border-radius: 50px; border: none; font-weight: 800; cursor: pointer; transition: 0.3s; text-transform: uppercase; }
+        .go { background: linear-gradient(135deg, #10b981, #059669); color: white; }
+        .off { background: #ef4444; color: white; opacity: 0.8; }
+        .status { margin-top: 15px; font-size: 12px; display: flex; align-items: center; justify-content: center; gap: 8px; color: #6b7280; }
+        .pulse { width: 8px; height: 8px; background: #4b5563; border-radius: 50%; }
+        .active .pulse { background: #22c55e; box-shadow: 0 0 12px #22c55e; animation: blink 1.5s infinite; }
+        @keyframes blink { 50% { opacity: 0.3; } }
+    </style>
+</head>
+<body>
+
+<div class="app">
+    <h1>Presença Divina</h1>
+    <div class="sub">Modo Segundo Plano Ativo (Tela Desligada)</div>
+    
+    <textarea id="texto" class="text-area">Pai fecho os olhos físicos. Sinto a sua presença sei que o senhor habita em mim sei que sou o templo sagrado onde o senhor habita sei que me ama e cuida de mim o tempo todo me guia e me orienta. Eu sou um com meu Pai. Eu e meu Pai somos Um quem veem a mim veem a meu Pai porque eu e meu Pai somos Um. Pai eu agradeço por estar com migo o tempo todo sei que o senhor é espírito e importa que os que o adorem o adorem em espírito e em verdade. Assim disse cristo vós sois deus o espírito de Deus está em vós tudo que eu faço vós podem fazer igual. Bem sabeis que vosso corpo não são de vocês. Vós sois de Deus. Por isso vós digo todos que em mim crer fará as obras que eu faço ou até maiores. Eu creio Pai sei que o senhor é com migo o senhor é o meu pastor e não me faltará. Eu sou um com meu pai. Eu sou a consciência cristica manifestada. Eu sou o filho uno gênio com deus eu e deus somos Um um somos nós quem veem a mim veem o meu Pai eu e meu Pai somos Um. Deus anda e fala houve ve através de mim e creio eu sinto eu amo a sua presença posso sentir a sua presença em tudo que eu faço posso ver suas mãos tocar em tudo que eu toco o senhor já tocou antes de mim onde eu vá o senhor já foi a minha frente e preparou o lugar. Quando eu durmo o senhor faz vigilância ainda que eu não o vejo mas sei que está aqui. Eu sou Deus em ação. Eu sou um com Deus. Eu sou o filho uno gênio com o pai. Eu e meu Pai somos Um. Eu sou o caminho. Eu sou a verdade. Eu sou a árvore da vida. Eu sou o pão da vida. Eu sou a fonte de água viva. Eu sou o todo. Eu sou o tudo. Eu sou o senhor teu Deus. Assim na terra como no céu Eu agradeço Pai. Porque sempre me houve. Eu agradeço Pai pela inteligência infinita. Eu agradeço Pai pela minha saúde perfeita. Eu agradeço Pai pela minha família. Eu agradeço Pai pelos meus amigos e vizinhos. Eu agradeço Pai por sentar a nossa mesa todos os dias. Eu agradeço por amar e cuidar de todos nós amém.</textarea>
+
+    <div class="control-group">
+        <label>Voz (Masc/Fem):</label>
+        <select id="voiceSelect" onchange="mudarVoz()"></select>
+    </div>
+
+    <div class="control-group">
+        <label>Volume 888Hz: <span id="volHzLabel" class="val-display">15%</span></label>
+        <input type="range" id="volHz" min="0" max="100" value="15">
+    </div>
+
+    <div class="control-group">
+        <label>Volume da Voz: <span id="volVozLabel" class="val-display">90%</span></label>
+        <input type="range" id="volVoz" min="0" max="100" value="90">
+    </div>
+
+    <div class="btns">
+        <button class="go" onclick="play()">Iniciar Meditação</button>
+        <button class="off" onclick="stop()">Parar</button>
+    </div>
+
+    <div class="status" id="statusBox">
+        <div class="pulse"></div>
+        <span id="msg">Aguardando Início</span>
+    </div>
+</div>
+
+<script>
+    let audioCtx, osc, gainHz, ligado = false;
+    const synth = window.speechSynthesis;
+
+    // ESSENCIAL PARA SEGUNDO PLANO: Media Session API
+    function updateMediaSession() {
+        if ('mediaSession' in navigator) {
+            navigator.mediaSession.metadata = new MediaMetadata({
+                title: 'Meditação Presença Divina',
+                artist: 'Frequência de Cura',
+                album: 'Espiritualidade',
+                artwork: [{ src: 'https://flaticon.com', sizes: '512x512', type: 'image/png' }]
+            });
+        }
+    }
+
+    function carregarVozes() {
+        let vozes = synth.getVoices();
+        const select = document.getElementById('voiceSelect');
+        select.innerHTML = '';
+        vozes.filter(v => v.lang.includes('pt')).forEach(v => {
+            const opt = document.createElement('option');
+            opt.value = v.name;
+            let genero = v.name.toLowerCase().match(/maria|luciana|victoria|female|mulher|helena/) ? "👩 Fem" : "👨 Masc";
+            opt.textContent = `${genero}: ${v.name}`;
+            select.appendChild(opt);
+        });
+    }
+    carregarVozes();
+    if (synth.onvoiceschanged !== undefined) synth.onvoiceschanged = carregarVozes;
+
+    function mudarVoz() { if (ligado) { synth.cancel(); falar(); } }
+
+    document.getElementById('volHz').oninput = function() {
+        document.getElementById('volHzLabel').innerText = this.value + '%';
+        if (gainHz) gainHz.gain.setTargetAtTime(this.value / 100, audioCtx.currentTime, 0.1);
+    };
+
+    function play() {
+        if (ligado) return;
+        ligado = true;
+        
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        osc = audioCtx.createOscillator();
+        gainHz = audioCtx.createGain();
+        osc.frequency.setValueAtTime(888, audioCtx.currentTime);
+        gainHz.gain.setValueAtTime(document.getElementById('volHz').value / 100, audioCtx.currentTime);
+        osc.connect(gainHz).connect(audioCtx.destination);
+        osc.start();
+
+        updateMediaSession();
+        document.getElementById('statusBox').classList.add('active');
+        document.getElementById('msg').innerText = "Rodando em Segundo Plano";
+        falar();
+    }
+
+    function falar() {
+        if (!ligado) return;
+        synth.cancel();
+        const utterance = new SpeechSynthesisUtterance(document.getElementById('texto').value);
+        utterance.voice = synth.getVoices().find(v => v.name === document.getElementById('voiceSelect').value);
+        utterance.lang = 'pt-BR';
+        utterance.rate = 0.85;
+        utterance.volume = document.getElementById('volVoz').value / 100;
+
+        utterance.onend = () => { if (ligado) setTimeout(falar, 1000); };
+        synth.speak(utterance);
+    }
+
+    function stop() {
+        ligado = false;
+        if (osc) { try { osc.stop(); audioCtx.close(); } catch(e) {} }
+        synth.cancel();
+        document.getElementById('statusBox').classList.remove('active');
+        document.getElementById('msg').innerText = "Sistema Desligado";
+    }
+</script>
+</body>
+</html>
